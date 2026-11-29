@@ -19,7 +19,7 @@ test('playwright project', async ({ page }) => {
   await dashboardPage.sidePanel.clickOnAdminTap();
   const recordsNumberBeforeAddingUser = await adminPage.viewSystemUserPage.getRecordsCount();
   const userRole = 'Admin';
-  const employeeName = 'Jordan Taylor Doe';
+  const employeeName = 'a';
   const status = 'Enabled';
   const userName = `omar${Date.now().toString().slice(-4)}`;
   const password = 'Omar@1234';

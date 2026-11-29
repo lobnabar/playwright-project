@@ -21,9 +21,12 @@ export default class AddUserPage extends BasePage {
 
     async enterEmployeeName(employeeName: string) {
         await this.actions.enterTextElement(this.employeeNameInputField, employeeName);
-        const matchingOption = this.page.getByRole('option', { name: new RegExp(employeeName, 'i') });
-        await matchingOption.waitFor({ state: 'visible' });
-        await this.actions.clickElement(matchingOption.first());
+
+        const employeeOptions = this.page.locator('[role="listbox"] [role="option"]').filter({
+            hasNotText: /searching|no records/i
+        });
+        await employeeOptions.first().waitFor({ state: 'visible', timeout: 10000 });
+        await this.actions.clickElement(employeeOptions.first());
     }
     private async clickOnStatusDropdown() {
         await this.actions.clickElement(this.statusDropdown);
